@@ -30,6 +30,18 @@ export async function GET() {
 
   const rows = await res.json();
   const config = rows?.[0]?.config ?? {};
+  const defaultOffers = [{"name":"Free Trading Book","price":"$0","description":"A free practical guide to building a structured trading process, understanding risk and avoiding common execution mistakes.","features":["Free digital book download","Market structure foundations","Risk management principles","Trading psychology essentials"],"cta":"Download the Free Book","href":"#","featured":false},{"name":"TATIOR FX Video Academy","price":"$147","description":"One-time payment for lifetime access to the complete TATIOR FX video course library.","features":["Lifetime access to Academy courses","Market structure & liquidity","Entries and execution framework","Risk management system","Trading psychology and journaling"],"cta":"Get Lifetime Academy Access","href":"#","featured":true},{"name":"Annual Mentorship & Trading Room","price":"$497 / year","description":"A complete 12-month mentorship membership. The $147 Video Academy is included in this annual price.","features":["Everything in the $147 Video Academy","12 months of private Trading Room access","Mentorship and educational guidance","Market analysis and trade breakdowns","Live educational sessions","Community discussion and accountability"],"cta":"Join Annual Mentorship","href":"#","featured":false}];
+  if (!Array.isArray(config.offers) || config.offers.length !== 3) config.offers = defaultOffers;
+  else {
+    config.offers = config.offers.map((offer: any, index: number) => ({
+      ...offer,
+      name: defaultOffers[index].name,
+      description: defaultOffers[index].description,
+      features: defaultOffers[index].features,
+      cta: defaultOffers[index].cta,
+      featured: defaultOffers[index].featured
+    }));
+  }
 
   // Present the current student-program structure in the admin editor
   // while preserving existing prices and checkout URLs.
