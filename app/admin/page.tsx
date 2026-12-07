@@ -50,24 +50,64 @@ export default function Admin() {
   const [customers, setCustomers] = useState<any[]>([]);
   const [stats, setStats] = useState({ total: 0, consented: 0, today: 0 });
   const [loading, setLoading] = useState(true);
+  const [customersError, setCustomersError] = useState("");
   const [msg, setMsg] = useState("");
   const [uploading, setUploading] = useState<number | null>(null);
 
-  useEffect(() => { loadCustomers(); }, []);
+  useEffect(() => { checkAdminSession(); }, []);
 
-  async function loadCustomers() {
+  async function checkAdminSession() {
     setLoading(true);
     try {
       const res = await fetch("/api/admin/customers", { cache: "no-store" });
+      if (res.status === 401) {
+        setLogged(false);
+        return;
+      }
+      // A server/database error is not an authentication failure. Keep the
+      // admin session open and report the data-service problem in the panel.
+      setLogged(true);
       if (res.ok) {
         const data = await res.json();
-        setLogged(true);
         setCustomers(data.customers ?? []);
         setStats(data.stats ?? { total: 0, consented: 0, today: 0 });
-        await loadConfig();
-      } else setLogged(false);
-    } catch { setLogged(false); }
-    finally { setLoading(false); }
+        setCustomersError("");
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setCustomersError(data.error || "Customer data is temporarily unavailable.");
+      }
+      await loadConfig();
+    } catch {
+      setCustomersError("Could not connect to the customer service. Admin access remains available.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function loadCustomers() {
+    setLoading(true);
+    setCustomersError("");
+    try {
+      const res = await fetch("/api/admin/customers", { cache: "no-store" });
+      if (res.status === 401) {
+        setLogged(false);
+        setCustomersError("Your admin session has expired. Please sign in again.");
+        return;
+      }
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setCustomersError(data.error || "Could not load customer data.");
+        return;
+      }
+      const data = await res.json();
+      setCustomers(data.customers ?? []);
+      setStats(data.stats ?? { total: 0, consented: 0, today: 0 });
+      setCustomersError("");
+    } catch {
+      setCustomersError("Could not connect to the customer service.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function loadConfig() {
@@ -93,7 +133,7 @@ export default function Admin() {
       if (!res.ok) { setLoginMsg(data.error || "Login failed."); return; }
       setLogged(true);
       setPassword("");
-      await loadCustomers();
+      await Promise.all([loadCustomers(), loadConfig()]);
     } catch { setLoginMsg("Unable to connect to the admin service."); }
   }
 
@@ -162,9 +202,9 @@ export default function Admin() {
 
     {tab === "dashboard" && <><div className="admin-stats">
       <div><span>Total accounts</span><strong>{stats.total}</strong></div><div><span>Marketing consent</span><strong>{stats.consented}</strong></div><div><span>New today</span><strong>{stats.today}</strong></div><div><span>Offers</span><strong>3</strong></div>
-    </div><section className="admin-section"><div className="section-row"><div><h2>Recent registrations</h2><p>Latest people who created an ITA account.</p></div><button className="button ghost small-button" onClick={loadCustomers} type="button">Refresh</button></div><CustomerTable rows={customers.slice(0, 8)} loading={loading} /></section></>}
+    </div><section className="admin-section"><div className="section-row"><div><h2>Recent registrations</h2><p>Latest people who created an ITA account.</p></div><button className="button ghost small-button" onClick={loadCustomers} type="button">Refresh</button></div>{customersError && <p className="admin-error">{customersError}</p>}<CustomerTable rows={customers.slice(0, 8)} loading={loading} /></section></>}
 
-    {tab === "customers" && <section className="admin-section"><div className="section-row"><div><h2>Customers &amp; Leads</h2><p>Contacts collected through the ITA registration system.</p></div><button className="button ghost small-button" onClick={loadCustomers} type="button">Refresh</button></div><CustomerTable rows={customers} loading={loading} /></section>}
+    {tab === "customers" && <section className="admin-section"><div className="section-row"><div><h2>Customers &amp; Leads</h2><p>Contacts collected through the ITA registration system.</p></div><button className="button ghost small-button" onClick={loadCustomers} type="button">Refresh</button></div>{customersError && <p className="admin-error">{customersError}</p>}<CustomerTable rows={customers} loading={loading} /></section>}
 
     {tab === "content" && <>
       <section className="admin-section"><h2>Hero</h2>
