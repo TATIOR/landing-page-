@@ -39,50 +39,29 @@ const defaults: Config = {
   certificates: [],
   offers: [
     {
-      name: "Digital Starter",
-      price: "$10",
-      description:
-        "A practical introduction to structured trading, risk management and psychology.",
-      features: [
-        "Trading psychology guide",
-        "Risk management framework",
-        "Core market-structure concepts",
-        "Instant digital access",
-      ],
-      cta: "Get the $10 Product",
+      name: "Free Trading Book",
+      price: "$0",
+      description: "A free practical guide to building a structured trading process, understanding risk and avoiding common execution mistakes.",
+      features: ["Free digital book download", "Market structure foundations", "Risk management principles", "Trading psychology essentials"],
+      cta: "Download the Free Book",
       href: "#",
       featured: false,
     },
     {
-      name: "3-Month Student Program",
+      name: "TATIOR FX Video Academy",
       price: "$147",
-      description:
-        "A structured 3-month student program for traders ready to build and develop a repeatable process.",
-      features: [
-        "Complete trading framework",
-        "Market structure & liquidity",
-        "Risk management system",
-        "Trading psychology",
-        "Private community",
-        "3 months of student access",
-      ],
-      cta: "Join 3-Month Program",
+      description: "One-time payment for lifetime access to the complete TATIOR FX video course library.",
+      features: ["Lifetime access to Academy courses", "Market structure & liquidity", "Entries and execution framework", "Risk management system", "Trading psychology and journaling"],
+      cta: "Get Lifetime Academy Access",
       href: "#",
       featured: true,
     },
     {
-      name: "12-Month Student Program",
-      price: "$497",
-      description:
-        "A long-term 12-month student program for traders who want extended guidance, accountability and development.",
-      features: [
-        "Everything in 3-Month Program",
-        "Extended coaching access",
-        "Trade reviews",
-        "Execution feedback",
-        "Advanced accountability",
-      ],
-      cta: "Join 12-Month Program",
+      name: "Annual Mentorship & Trading Room",
+      price: "$497 / year",
+      description: "A complete 12-month mentorship membership. The $147 Video Academy is included in this annual price.",
+      features: ["Everything in the $147 Video Academy", "12 months of private Trading Room access", "Mentorship and educational guidance", "Market analysis and trade breakdowns", "Live educational sessions", "Community discussion and accountability"],
+      cta: "Join Annual Mentorship",
       href: "#",
       featured: false,
     },
@@ -96,11 +75,11 @@ const faqs = [
   ],
   [
     "Do I need to buy all three offers?",
-    "No. The $10 product is a standalone entry product. Student programs are optional.",
+    "No. The free book, lifetime Academy and annual mentorship are separate choices. The $497 annual membership already includes the $147 Video Academy.",
   ],
   [
-    "How long are the student programs?",
-    "$147 gives you access to the 3-month student program. $497 gives you access to the 12-month student program.",
+    "What is included in the $497 annual membership?",
+    "It includes lifetime access to the $147 Video Academy plus 12 months of private Trading Room access, mentorship, market analysis and educational sessions.",
   ],
   [
     "Where do I receive my product?",
@@ -209,7 +188,7 @@ export default function Home() {
 
       <section className="section muted" id="offers">
         <div className="container">
-          <div className="eyebrow">CHOOSE YOUR LEVEL</div><h2>Start where you are. Go deeper when you&apos;re ready.</h2>
+          <div className="eyebrow">LEARN • EXECUTE • IMPROVE</div><h2>Build your trading knowledge. Get support when you need it.</h2>
           <div className="offers">
             {cfg.offers.map((offer) => (
               <article className={offer.featured ? "offer featured" : "offer"} key={offer.name}>
@@ -227,7 +206,7 @@ export default function Home() {
       <section className="section">
         <div className="container cta">
           <div className="eyebrow">YOUR NEXT MOVE</div><h2>Build the process before you chase the result.</h2>
-          <p>Start with the $10 digital product, or join a structured student program.</p>
+          <p>Download the free trading book, get lifetime Academy access, or join the complete annual mentorship.</p>
           <a className="button primary" href="#offers">View Programs</a>
         </div>
       </section>
