@@ -34,9 +34,9 @@ const defaultConfig: SiteConfig = {
   discordUrl: "https://discord.gg/neGYW7UTC",
   certificates: [],
   offers: [
-    { name: "Digital Starter", price: "$10", description: "A practical introduction to structured trading, risk management and psychology.", features: ["Trading psychology guide", "Risk management framework", "Core market-structure concepts", "Instant digital access"], cta: "Get the $10 Product", href: "#", featured: false },
-    { name: "3-Month Student Program", price: "$147", description: "A structured 3-month student program for traders ready to build and develop a repeatable process.", features: ["Complete trading framework", "Market structure & liquidity", "Risk management system", "Trading psychology", "Private community", "3 months of student access"], cta: "Join 3-Month Program", href: "#", featured: true },
-    { name: "12-Month Student Program", price: "$497", description: "A long-term 12-month student program for traders who want extended guidance, accountability and development.", features: ["Everything in 3-Month Program", "Extended coaching access", "Trade reviews", "Execution feedback", "Advanced accountability"], cta: "Join 12-Month Program", href: "#", featured: false },
+    { name: "Free Trading Book", price: "$0", description: "A free practical guide to building a structured trading process, understanding risk and avoiding common execution mistakes.", features: ["Free digital book download", "Market structure foundations", "Risk management principles", "Trading psychology essentials"], cta: "Download the Free Book", href: "#", featured: false },
+    { name: "TATIOR FX Video Academy", price: "$147", description: "One-time payment for lifetime access to the complete TATIOR FX video course library.", features: ["Lifetime access to Academy courses", "Market structure & liquidity", "Entries and execution framework", "Risk management system", "Trading psychology and journaling"], cta: "Get Lifetime Academy Access", href: "#", featured: true },
+    { name: "Annual Mentorship & Trading Room", price: "$497 / year", description: "A complete 12-month mentorship membership. The $147 Video Academy is included in this annual price.", features: ["Everything in the $147 Video Academy", "12 months of private Trading Room access", "Mentorship and educational guidance", "Market analysis and trade breakdowns", "Live educational sessions", "Community discussion and accountability"], cta: "Join Annual Mentorship", href: "#", featured: false },
   ],
 };
 
