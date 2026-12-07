@@ -123,7 +123,9 @@ export async function PUT(req: Request) {
   });
 
   if (!res.ok) {
-    return NextResponse.json({ error: "Could not save site configuration." }, { status: 500 });
+    const details = await res.text().catch(() => "");
+    console.error("ITA site-config save failed", { status: res.status, details: details.slice(0, 2000) });
+    return NextResponse.json({ error: `Supabase rejected the save (HTTP ${res.status}). Check server logs for details.` }, { status: 500 });
   }
 
   return NextResponse.json({ ok: true });
